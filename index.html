@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة البيانات والقصص الخاصة</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 500px; text-align: center; }
+        input[type="password"] { width: 100%; padding: 12px; margin: 15px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; text-align: center; font-size: 16px; }
+        button { background: #28a745; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; }
+        button:hover { background: #218838; }
+        .hidden { display: none; }
+        .error { color: red; font-size: 14px; margin-top: 10px; }
+        
+        /* تنسيق بطاقات البيانات والأسماء والصور */
+        .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; text-align: right; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+        .card h3 { margin: 0 0 8px 0; color: #333; font-size: 18px; }
+        .card p { margin: 5px 0; color: #666; font-size: 14px; }
+        .status { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; margin-top: 8px; }
+        .status.active { background: #d4edda; color: #155724; }
+        .status.pending { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div class="box" id="loginBox">
+        <h3>الرجاء إدخال كلمة المرور</h3>
+        <input type="password" id="passwordInput" placeholder="كلمة المرور السرية">
+        <button onclick="checkPassword()">دخول</button>
+        <p class="error" id="errorMsg"></p>
+    </div>
+
+    <!-- محتوى الموقع بعد الدخول -->
+    <div class="box hidden" id="contentBox" style="max-width: 600px;">
+        <h2>سجل البيانات والقصص</h2>
+        <p style="color: #777; font-size: 13px; margin-bottom: 20px;">آخر تحديثات البيانات الخاصة بك:</p>
+        
+        <div id="dataContainer">
+            <!-- ستظهر البيانات هنا تلقائياً -->
+        </div>
+        
+        <button onclick="location.reload()" style="background: #6c757d; margin-top: 15px; padding: 8px; font-size: 14px;">إقفال وتسجيل خروج</button>
+    </div>
+
+    <script>
+        // ضع هنا كلمة المرور الخاصة بالموقع
+        const correctPassword = "123"; 
+
+        // قائمة البيانات، الأسماء، الصور، والحالات (يمكنك تعديلها وإضافة ما شئت هنا مباشرة)
+        const myDataList = [
+            {
+                name: "العنصر الأول: مشروع التطوير",
+                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500",
+                description: "هنا تفاصيل ومعلومات القصة أو البيانات الأولى التي وضعتها يا عبود.",
+                statusText: "نشط ومستمر",
+                statusClass: "active"
+            },
+            {
+                name: "العنصر الثاني: البيانات المالية أو الطبية",
+                image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=500",
+                description: "تفاصيل أخرى تخص البيانات أو الأسماء التي ترغب بإظهارها لمن يحمل كلمة المرور.",
+                statusText: "قيد المراجعة",
+                statusClass: "pending"
+            }
+        ];
+
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value;
+            if (pass === correctPassword) {
+                document.getElementById('loginBox').classList.add('hidden');
+                document.getElementById('contentBox').classList.remove('hidden');
+                renderData();
+            } else {
+                document.getElementById('errorMsg').innerText = "كلمة المرور غير صحيحة!";
+            }
+        }
+
+        function renderData() {
+            const container = document.getElementById('dataContainer');
+            container.innerHTML = "";
+            
+            myDataList.forEach(item => {
+                container.innerHTML += `
+                    <div class="card">
+                        <img src="${item.image}" alt="صورة توضيحية">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <span class="status ${item.statusClass}">${item.statusText}</span>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
